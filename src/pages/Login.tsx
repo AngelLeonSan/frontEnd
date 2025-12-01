@@ -1,7 +1,12 @@
 import { Typography, Button, Box, TextField, Alert } from '@mui/material';import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import {useNavigate } from 'react-router-dom';
+import { Acciones } from '../store/authSlice';
+import { useDispatch } from 'react-redux';
 
 export default function Login(){
+  //Definimos la funcion dispatch
+  const dispatch = useDispatch();
+
 const navigate = useNavigate();
 
   const [usuario , setUsuario] = useState(""); //Este y el de abajo son para almacenar los datos
@@ -23,8 +28,13 @@ const navigate = useNavigate();
 
     if(usuario === bdUsuario && contra === bdContra) {
       setMsg('ok');
+      //Guardamos la info en redux antes de navegar
+       dispatch(Acciones.login({
+        name: usuario,
+        rol: "administrador"
+      }))
       setTimeout(() => navigate('/home'), 900); // espera y nos navega a la otra pagina
-
+     
     } else {
       setMsg('error');
     }
